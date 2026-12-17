@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Company;
 use App\Models\User;
+use Database\Seeders\WalkInCustomerSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -53,6 +54,8 @@ class CompanyController extends Controller
             'is_active' => true,
         ]);
 
+        WalkInCustomerSeeder::createFor($company->id);
+
         // Create company admin user
         $user = User::create([
             'name' => $request->admin_name,
@@ -76,7 +79,7 @@ class CompanyController extends Controller
 
     public function edit(Company $company)
     {
-        $users = User::where('company_id', $company->id)->get();
+        $users = User::with('roles')->where('company_id', $company->id)->get();
         return view('companies.edit', compact('company', 'users'));
     }
 

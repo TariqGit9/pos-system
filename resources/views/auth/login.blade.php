@@ -325,7 +325,8 @@
         email.readonly = true;
         password.readonly = true;
         spinner.style.display = 'block';
-        login.submit();
+        // No login.submit() here: the button's id="submit" shadows form.submit(),
+        // and the browser submits the form on its own anyway.
     });
 
     setTimeout(() => {

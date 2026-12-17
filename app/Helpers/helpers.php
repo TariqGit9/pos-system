@@ -35,6 +35,21 @@ if (!function_exists('settings')) {
     }
 }
 
+if (!function_exists('current_company_id')) {
+    /**
+     * The company the current request works in, matching the BelongsToCompany scope:
+     * a super admin's impersonated company, otherwise the user's own company.
+     */
+    function current_company_id() {
+        $user = auth()->user();
+        if (!$user) {
+            return null;
+        }
+
+        return $user->isSuperAdmin() ? session('impersonating_company_id') : $user->company_id;
+    }
+}
+
 if (!function_exists('format_currency')) {
     function format_currency($value, $format = true) {
         if (!$format) {

@@ -47,6 +47,7 @@ class RolesController extends Controller
 
     public function edit(Role $role) {
         abort_if(Gate::denies('access_user_management'), 403);
+        $this->protectBuiltInRole($role);
 
         return view('user::roles.edit', compact('role'));
     }
@@ -54,6 +55,7 @@ class RolesController extends Controller
 
     public function update(Request $request, Role $role) {
         abort_if(Gate::denies('access_user_management'), 403);
+        $this->protectBuiltInRole($role);
 
         $request->validate([
             'name' => 'required|string|max:255',
@@ -74,11 +76,20 @@ class RolesController extends Controller
 
     public function destroy(Role $role) {
         abort_if(Gate::denies('access_user_management'), 403);
+        $this->protectBuiltInRole($role);
 
         $role->delete();
 
         toast('Role Deleted!', 'success');
 
         return redirect()->route('roles.index');
+    }
+
+    /**
+     * Roles are shared by every company. Only a super admin may change the built-in
+     * roles, otherwise one company admin could change permissions for all companies.
+     */
+    private function protectBuiltInRole(Role $role) {
+        abort_if(in_array($role->name, ['Super Admin', 'Admin']) && !auth()->user()->isSuperAdmin(), 403);
     }
 }

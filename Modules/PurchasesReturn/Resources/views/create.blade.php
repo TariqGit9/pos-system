@@ -128,7 +128,7 @@
             });
 
             $('#getTotalAmount').click(function () {
-                $('#paid_amount').maskMoney('mask', {{ Cart::instance('purchase_return')->total() }});
+                $('#paid_amount').maskMoney('mask', parseFloat($('input[name="total_amount"]').val()) || 0); // live cart total (incl. shipping), read at click time
             });
 
             $('#purchase-return-form').submit(function () {

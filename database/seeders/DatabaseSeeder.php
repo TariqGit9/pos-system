@@ -18,8 +18,11 @@ class DatabaseSeeder extends Seeder
     public function run()
     {
         $this->call(PermissionsTableSeeder::class);
-        $this->call(SuperUserSeeder::class);
         $this->call(CurrencyDatabaseSeeder::class);
+        // Fills in company #1 (created by the company-scoping migration, before currencies existed)
+        $this->call(CompanySeeder::class);
+        $this->call(SuperUserSeeder::class);
+        $this->call(WalkInCustomerSeeder::class);
         $this->call(SettingDatabaseSeeder::class);
         $this->call(ProductDatabaseSeeder::class);
     }

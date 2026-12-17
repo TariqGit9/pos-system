@@ -35,13 +35,20 @@
                                 <div class="col-lg-2">
                                     <div class="form-group">
                                         <label for="operator">Operator</label>
-                                        <input type="text" class="form-control" name="operator" value="{{ $unit->operator }}">
+                                        <select class="form-control @error('operator') is-invalid @enderror" name="operator" id="operator">
+                                            <option value="">None</option>
+                                            @foreach(['*' => '* (multiply)', '/' => '/ (divide)', '+' => '+ (add)', '-' => '- (subtract)'] as $op => $label)
+                                                <option value="{{ $op }}" @selected(old('operator', $unit->operator) === $op)>{{ $label }}</option>
+                                            @endforeach
+                                        </select>
+                                        @error('operator') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                     </div>
                                 </div>
                                 <div class="col-lg-2">
                                     <div class="form-group">
                                         <label for="operation_value">Operation Value</label>
-                                        <input type="text" class="form-control" name="operation_value" value="{{ $unit->operation_value }}">
+                                        <input type="number" min="1" step="1" class="form-control @error('operation_value') is-invalid @enderror" name="operation_value" id="operation_value" value="{{ old('operation_value', $unit->operation_value) }}">
+                                        @error('operation_value') <div class="invalid-feedback">{{ $message }}</div> @enderror
                                     </div>
                                 </div>
                                 <div class="col-lg-12 d-flex justify-content-end">

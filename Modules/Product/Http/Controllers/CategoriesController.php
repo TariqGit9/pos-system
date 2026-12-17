@@ -23,7 +23,7 @@ class CategoriesController extends Controller
         abort_if(Gate::denies('access_product_categories'), 403);
 
         $request->validate([
-            'category_code' => 'required|unique:categories,category_code',
+            'category_code' => ['required', \Illuminate\Validation\Rule::unique('categories', 'category_code')->where('company_id', current_company_id())],
             'category_name' => 'required'
         ]);
 
@@ -51,7 +51,7 @@ class CategoriesController extends Controller
         abort_if(Gate::denies('access_product_categories'), 403);
 
         $request->validate([
-            'category_code' => 'required|unique:categories,category_code,' . $id,
+            'category_code' => ['required', \Illuminate\Validation\Rule::unique('categories', 'category_code')->where('company_id', current_company_id())->ignore($id)],
             'category_name' => 'required'
         ]);
 

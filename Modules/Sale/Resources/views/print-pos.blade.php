@@ -57,6 +57,9 @@
 <div style="max-width:400px;margin:0 auto">
     <div id="receipt-data">
         <div class="centered">
+            @if(settings()->site_logo && file_exists(public_path('storage/' . settings()->site_logo)))
+                <img style="max-height: 50px; max-width: 150px;" src="{{ public_path('storage/' . settings()->site_logo) }}" alt="Company Logo">
+            @endif
             <h2 style="margin-bottom: 5px">{{ settings()->company_name }}</h2>
 
             <p style="font-size: 11px;line-height: 15px;margin-top: 0">

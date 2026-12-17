@@ -43,6 +43,9 @@ class PurchasePaymentsController extends Controller
             'payment_method' => 'required|string|max:255'
         ]);
 
+        // Company-scoped lookup: 404s for another company's document before anything is written.
+        Purchase::findOrFail($request->purchase_id);
+
         DB::transaction(function () use ($request) {
             PurchasePayment::create([
                 'date' => $request->date,
@@ -123,7 +126,7 @@ class PurchasePaymentsController extends Controller
                 'reference' => $request->reference,
                 'amount' => $request->amount,
                 'note' => $request->note,
-                'purchase_id' => $request->purchase_id,
+                'purchase_id' => $purchasePayment->purchase_id, // never re-parent a payment
                 'payment_method' => $request->payment_method
             ]);
         });

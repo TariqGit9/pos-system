@@ -27,6 +27,7 @@
                                 <thead>
                                     <tr>
                                         <th>#</th>
+                                        <th>Logo</th>
                                         <th>Name</th>
                                         <th>Email</th>
                                         <th>Phone</th>
@@ -39,6 +40,13 @@
                                     @forelse($companies as $company)
                                         <tr>
                                             <td>{{ $loop->iteration }}</td>
+                                            <td class="text-center">
+                                                @if($company->site_logo)
+                                                    <img src="{{ asset('storage/' . $company->site_logo) }}" alt="{{ $company->name }}" style="max-height: 40px; max-width: 80px; object-fit: contain;">
+                                                @else
+                                                    <span class="text-muted">-</span>
+                                                @endif
+                                            </td>
                                             <td>{{ $company->name }}</td>
                                             <td>{{ $company->email ?? '-' }}</td>
                                             <td>{{ $company->phone ?? '-' }}</td>
@@ -74,7 +82,7 @@
                                         </tr>
                                     @empty
                                         <tr>
-                                            <td colspan="7" class="text-center">No companies found.</td>
+                                            <td colspan="8" class="text-center">No companies found.</td>
                                         </tr>
                                     @endforelse
                                 </tbody>

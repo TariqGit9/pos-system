@@ -1,7 +1,7 @@
 $(document).ready(function () {
     var base = window.baseUrl || '';
     let salesPurchasesBar = document.getElementById('salesPurchasesChart');
-    $.get(base + '/sales-purchases/chart-data', function (response) {
+    if (salesPurchasesBar) $.get(base + '/sales-purchases/chart-data', function (response) {
         let salesPurchasesChart = new Chart(salesPurchasesBar, {
             type: 'bar',
             data: {
@@ -41,7 +41,7 @@ $(document).ready(function () {
     });
 
     let overviewChart = document.getElementById('currentMonthChart');
-    $.get(base + '/current-month/chart-data', function (response) {
+    if (overviewChart) $.get(base + '/current-month/chart-data', function (response) {
         let currentMonthChart = new Chart(overviewChart, {
             type: 'doughnut',
             data: {
@@ -64,7 +64,7 @@ $(document).ready(function () {
     });
 
     let paymentChart = document.getElementById('paymentChart');
-    $.get(base + '/payment-flow/chart-data', function (response) {
+    if (paymentChart) $.get(base + '/payment-flow/chart-data', function (response) {
         let cashflowChart = new Chart(paymentChart, {
             type: 'line',
             data: {

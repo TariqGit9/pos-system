@@ -1,11 +1,11 @@
 {
   "resources/js/app.js": {
-    "file": "assets/app-5a619e60.js",
+    "file": "assets/app-d761a3b5.js",
     "isEntry": true,
     "src": "resources/js/app.js"
   },
   "resources/js/chart-config.js": {
-    "file": "assets/chart-config-a2fcdddb.js",
+    "file": "assets/chart-config-9088c69d.js",
     "isEntry": true,
     "src": "resources/js/chart-config.js"
   },

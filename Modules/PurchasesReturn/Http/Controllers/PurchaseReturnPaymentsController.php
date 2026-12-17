@@ -43,6 +43,9 @@ class PurchaseReturnPaymentsController extends Controller
             'payment_method' => 'required|string|max:255'
         ]);
 
+        // Company-scoped lookup: 404s for another company's document before anything is written.
+        PurchaseReturn::findOrFail($request->purchase_return_id);
+
         DB::transaction(function () use ($request) {
             PurchaseReturnPayment::create([
                 'date' => $request->date,
@@ -123,7 +126,7 @@ class PurchaseReturnPaymentsController extends Controller
                 'reference' => $request->reference,
                 'amount' => $request->amount,
                 'note' => $request->note,
-                'purchase_return_id' => $request->purchase_return_id,
+                'purchase_return_id' => $purchaseReturnPayment->purchase_return_id, // never re-parent a payment
                 'payment_method' => $request->payment_method
             ]);
         });

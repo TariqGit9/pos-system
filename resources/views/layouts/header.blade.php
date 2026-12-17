@@ -41,8 +41,20 @@
     <li class="c-header-nav-item dropdown">
         <a class="c-header-nav-link" data-toggle="dropdown" href="#" role="button"
            aria-haspopup="true" aria-expanded="false">
+            @php
+                // Prefer the user's own avatar; otherwise show their company's logo.
+                // Super admins only get a company logo while inside a company.
+                $headerUser = auth()->user();
+                $headerAvatar = $headerUser->getFirstMediaUrl('avatars');
+                if (!$headerUser->hasMedia('avatars')) {
+                    $inCompany = !$headerUser->isSuperAdmin() || session('impersonating_company_id');
+                    if ($inCompany && settings()?->site_logo) {
+                        $headerAvatar = asset('storage/' . settings()->site_logo);
+                    }
+                }
+            @endphp
             <div class="c-avatar mr-2">
-                <img class="c-avatar rounded-circle" src="{{ auth()->user()->getFirstMediaUrl('avatars') }}" alt="Profile Image">
+                <img class="c-avatar rounded-circle" style="object-fit: cover;" src="{{ $headerAvatar }}" alt="Profile Image">
             </div>
             <div class="d-flex flex-column">
                 <span class="font-weight-bold">{{ auth()->user()->name }}</span>

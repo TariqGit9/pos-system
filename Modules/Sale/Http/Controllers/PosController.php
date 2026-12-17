@@ -17,6 +17,9 @@ use Modules\Sale\Http\Requests\StorePosSaleRequest;
 
 class PosController extends Controller
 {
+    public function __construct() {
+        $this->middleware('can:create_pos_sales');
+    }
 
     public function index() {
         Cart::instance('sale')->destroy();

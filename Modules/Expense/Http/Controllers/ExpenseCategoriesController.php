@@ -22,7 +22,7 @@ class ExpenseCategoriesController extends Controller
         abort_if(Gate::denies('access_expense_categories'), 403);
 
         $request->validate([
-            'category_name' => 'required|string|max:255|unique:expense_categories,category_name',
+            'category_name' => ['required', 'string', 'max:255', \Illuminate\Validation\Rule::unique('expense_categories', 'category_name')->where('company_id', current_company_id())],
             'category_description' => 'nullable|string|max:1000'
         ]);
 
@@ -48,7 +48,7 @@ class ExpenseCategoriesController extends Controller
         abort_if(Gate::denies('access_expense_categories'), 403);
 
         $request->validate([
-            'category_name' => 'required|string|max:255|unique:expense_categories,category_name,' . $expenseCategory->id,
+            'category_name' => ['required', 'string', 'max:255', \Illuminate\Validation\Rule::unique('expense_categories', 'category_name')->where('company_id', current_company_id())->ignore($expenseCategory->id)],
             'category_description' => 'nullable|string|max:1000'
         ]);
 
@@ -66,7 +66,7 @@ class ExpenseCategoriesController extends Controller
     public function destroy(ExpenseCategory $expenseCategory) {
         abort_if(Gate::denies('access_expense_categories'), 403);
 
-        if ($expenseCategory->expenses()->isNotEmpty()) {
+        if ($expenseCategory->expenses()->exists()) {
             return back()->withErrors('Can\'t delete beacuse there are expenses associated with this category.');
         }
 

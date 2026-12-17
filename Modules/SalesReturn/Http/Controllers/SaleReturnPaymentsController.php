@@ -43,6 +43,9 @@ class SaleReturnPaymentsController extends Controller
             'payment_method' => 'required|string|max:255'
         ]);
 
+        // Company-scoped lookup: 404s for another company's document before anything is written.
+        SaleReturn::findOrFail($request->sale_return_id);
+
         DB::transaction(function () use ($request) {
             SaleReturnPayment::create([
                 'date' => $request->date,
@@ -123,7 +126,7 @@ class SaleReturnPaymentsController extends Controller
                 'reference' => $request->reference,
                 'amount' => $request->amount,
                 'note' => $request->note,
-                'sale_return_id' => $request->sale_return_id,
+                'sale_return_id' => $saleReturnPayment->sale_return_id, // never re-parent a payment
                 'payment_method' => $request->payment_method
             ]);
         });
