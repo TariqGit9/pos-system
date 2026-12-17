@@ -9,6 +9,12 @@
 
 > **Important Note:** "Triangle POS" uses Laravel Snappy Package for PDFs. If you are using Linux then no configuration is needed. But in other Operating Systems please refer to [Laravel Snappy Documentation](https://github.com/barryvdh/laravel-snappy).
 
+# Windows Installation (WampServer)
+
+**One click:** double-click [`install.bat`](install.bat). It installs WampServer, Composer, Git, wkhtmltopdf (for PDFs) and Node.js, then sets up the app at http://localhost/pos-system.
+
+Manual steps, download links and troubleshooting: **[INSTALLATION.md](INSTALLATION.md)**
+
 # Docker Installation
 
 This will start the application along with the mysql database using docker compose. Note that the `DB_HOST` variable must be the mysql docker container name, in this case `db`.
@@ -18,7 +24,7 @@ This will start the application along with the mysql database using docker compo
 - then visit `` http://localhost:8000 or http://127.0.0.1:8000 ``.
 
 # Admin Credentials
-> Email: super.admin@test.com || Password: 12345678
+Seeding creates the accounts in [`database/seeders/SuperUserSeeder.php`](database/seeders/SuperUserSeeder.php). Change their passwords after the first login.
 
 ## Demo
 ![Triangle POS](public/images/screenshot.jpg)
